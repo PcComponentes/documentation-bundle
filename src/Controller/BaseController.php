@@ -3,7 +3,7 @@
 namespace PcComponentes\DocumentationBundle\Controller;
 
 use PcComponentes\DocumentationBundle\Exception\UnavailableDefinition;
-use PcComponentes\DocumentationBundle\Service\Generator;
+use PcComponentes\DocumentationBundle\Service\Generator\Generator;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
