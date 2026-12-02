@@ -15,24 +15,13 @@ use Symfony\Component\Routing\RouterInterface;
 
 final class HomeController
 {
-    private RouterInterface $router;
-    private ConvertersGenerator $convertersGenerator;
-    private AsyncApiGenerator $asyncApiGenerator;
-    private OpenApiGenerator $openApiGenerator;
-    private LinkListing $linkListing;
-
     public function __construct(
-        RouterInterface $router,
-        ConvertersGenerator $convertersGenerator,
-        AsyncApiGenerator $asyncApiGenerator,
-        OpenApiGenerator $openApiGenerator,
-        LinkListing $linkListing
+        private RouterInterface $router,
+        private ConvertersGenerator $convertersGenerator,
+        private AsyncApiGenerator $asyncApiGenerator,
+        private OpenApiGenerator $openApiGenerator,
+        private LinkListing $linkListing,
     ) {
-        $this->router = $router;
-        $this->convertersGenerator = $convertersGenerator;
-        $this->asyncApiGenerator = $asyncApiGenerator;
-        $this->openApiGenerator = $openApiGenerator;
-        $this->linkListing = $linkListing;
     }
 
     public function home(): Response

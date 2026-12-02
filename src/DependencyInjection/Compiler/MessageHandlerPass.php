@@ -28,7 +28,13 @@ class MessageHandlerPass implements CompilerPassInterface
                 continue;
             }
 
-            $parameter = new \ReflectionClass($parameters[0]->getType()->getName());
+            $type = $parameters[0]->getType();
+
+            if (!$type instanceof \ReflectionNamedType || $type->isBuiltin()) {
+                continue;
+            }
+
+            $parameter = new \ReflectionClass($type->getName());
 
             if (false === $parameter->isSubclassOf(DomainEvent::class)) {
                 continue;

@@ -8,17 +8,12 @@ use Symfony\Component\Routing\RouterInterface;
 
 abstract class Generator
 {
-    protected RouterInterface $router;
-    protected string $kernelDir;
-    protected ?string $definitionPath;
-    protected array $options;
-
-    public function __construct(RouterInterface $router, string $kernelDir, ?string $definitionPath, array $options)
-    {
-        $this->router = $router;
-        $this->kernelDir = $kernelDir;
-        $this->definitionPath = $definitionPath;
-        $this->options = $options;
+    public function __construct(
+        protected RouterInterface $router,
+        protected string $kernelDir,
+        protected ?string $definitionPath,
+        protected array $options,
+    ) {
     }
 
     public function render(): string
@@ -44,7 +39,7 @@ abstract class Generator
     {
         try {
             $this->assertDefinitionExists();
-        } catch (UnavailableDefinition $exception) {
+        } catch (UnavailableDefinition) {
             return false;
         }
 

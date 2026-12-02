@@ -8,8 +8,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-        name: 'Run checkout'
-      - run: make cache-folders build composer-install
-        name: 'Build environment'
-      - run: make tests
-        name: 'Run unit tests'
+      - run: make build composer-install
+      - run: make grumphp

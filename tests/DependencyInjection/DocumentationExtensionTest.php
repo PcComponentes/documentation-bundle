@@ -6,6 +6,7 @@ namespace PcComponentes\DocumentationBundle\Tests\DependencyInjection;
 use PcComponentes\DocumentationBundle\DependencyInjection\DocumentationExtension;
 use PcComponentes\DocumentationBundle\Service\Generator\AsyncApiGenerator;
 use PcComponentes\DocumentationBundle\Service\Generator\OpenApiGenerator;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
@@ -29,8 +30,8 @@ class DocumentationExtensionTest extends TestCase
         ]
     ];
 
-    /** @test */
-    public function given_valid_configuration_for_openapi_then_ok()
+    #[Test]
+    public function given_valid_configuration_for_openapi_then_ok(): void
     {
         $containerBuilder = new ContainerBuilder();
         $containerBuilder->addDefinitions([
@@ -52,8 +53,8 @@ class DocumentationExtensionTest extends TestCase
         ], $definition->getArgument('$options'));
     }
 
-    /** @test */
-    public function given_valid_configuration_for_asyncapi_then_ok()
+    #[Test]
+    public function given_valid_configuration_for_asyncapi_then_ok(): void
     {
         $containerBuilder = new ContainerBuilder();
         $containerBuilder->addDefinitions([

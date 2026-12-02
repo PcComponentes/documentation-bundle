@@ -12,13 +12,8 @@ use Symfony\Component\Routing\RouterInterface;
 
 class ConvertersGenerator
 {
-    private RouterInterface $router;
-    private ConverterListing $converterListing;
-
-    public function __construct(RouterInterface $router, ConverterListing $converterListing)
+    public function __construct(private RouterInterface $router, private ConverterListing $converterListing)
     {
-        $this->router = $router;
-        $this->converterListing = $converterListing;
     }
 
     public function render(): string

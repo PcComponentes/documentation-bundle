@@ -5,19 +5,15 @@ namespace PcComponentes\DocumentationBundle;
 
 final class EventWithConverters implements \JsonSerializable
 {
-    private string $name;
-    private string $className;
     private array $converters = [];
 
-    private function __construct(string $name, string $className)
+    private function __construct(private string $name, private string $className)
     {
-        $this->name = $name;
-        $this->className = $className;
     }
 
     public static function from(string $name, string $className): self
     {
-        return new EventWithConverters($name, $className);
+        return new self($name, $className);
     }
 
     public function addConverter(string $converter): void
