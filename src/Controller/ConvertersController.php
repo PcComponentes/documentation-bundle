@@ -12,13 +12,8 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 final class ConvertersController
 {
-    private ConvertersGenerator $generator;
-    private ConverterListing $converterListing;
-
-    public function __construct(ConvertersGenerator $generator, ConverterListing $converterListing)
+    public function __construct(private ConvertersGenerator $generator, private ConverterListing $converterListing)
     {
-        $this->generator = $generator;
-        $this->converterListing = $converterListing;
     }
 
     public function viewer(): Response

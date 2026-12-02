@@ -5,6 +5,7 @@ namespace PcComponentes\DocumentationBundle\Tests\Service;
 
 use PcComponentes\DocumentationBundle\EventWithConverters;
 use PcComponentes\DocumentationBundle\Service\ConverterListing;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 final class ConverterListingTest extends TestCase
@@ -18,8 +19,8 @@ final class ConverterListingTest extends TestCase
         parent::setUp();
     }
 
-    /** @test */
-    public function given_added_new_event_then_ok()
+    #[Test]
+    public function given_added_new_event_then_ok(): void
     {
         $this->converterListing->add(
             'event_name',
@@ -34,8 +35,8 @@ final class ConverterListingTest extends TestCase
             \json_encode($this->converterListing->list()[0]));
     }
 
-    /** @test */
-    public function given_added_new_event_having_already_previous_one_then_ok()
+    #[Test]
+    public function given_added_new_event_having_already_previous_one_then_ok(): void
     {
         $this->converterListing->add(
             'event_name',
